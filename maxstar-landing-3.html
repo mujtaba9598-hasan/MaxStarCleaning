@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Star Cleaning Services | Professional Cleaning Across UAE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #fffbf5;
+            --primary: #3b82f6;
+            --accent: #f59e0b;
+            --green: #22c55e;
+            --dark: #1e293b;
+            --radius: 16px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Varela Round', sans-serif; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* ── Navbar ── */
+        .navbar {
+            position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 32px); max-width: 1200px;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+            border-radius: 60px; padding: 12px 28px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: var(--shadow-lg); z-index: 1000;
+        }
+        .navbar-brand {
+            font-family: 'Varela Round', sans-serif; font-size: 1.35rem;
+            font-weight: 700; color: var(--primary); text-decoration: none;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .navbar-brand i { color: var(--accent); }
+        .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--dark); font-weight: 600;
+            font-size: 0.92rem; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta {
+            background: var(--accent); color: #fff !important; padding: 10px 24px;
+            border-radius: 50px; font-weight: 700 !important; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(245,158,11,0.4); }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; }
+
+        /* ── Hero ── */
+        .hero {
+            padding: 140px 20px 60px;
+            background: linear-gradient(180deg, #fff7ed 0%, var(--bg) 100%);
+            text-align: center;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 18px; color: var(--dark); }
+        .hero h1 span { color: var(--accent); }
+        .hero p { max-width: 640px; margin: 0 auto 32px; font-size: 1.15rem; color: #475569; }
+        .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px; border-radius: 50px; font-weight: 700;
+            font-size: 1rem; text-decoration: none; transition: all 0.25s; border: 2px solid transparent;
+        }
+        .btn-orange { background: var(--accent); color: #fff; }
+        .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,158,11,0.35); }
+        .btn-blue-outline { border-color: var(--primary); color: var(--primary); background: transparent; }
+        .btn-blue-outline:hover { background: var(--primary); color: #fff; }
+        .hero-img { max-width: 900px; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-lg); object-fit: cover; }
+
+        /* ── Section Shared ── */
+        .section { padding: 80px 20px; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 12px; }
+        .section-sub { text-align: center; color: #64748b; margin-bottom: 48px; font-size: 1.05rem; }
+
+        /* ── Services ── */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+        .service-card {
+            background: #fff; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); transition: transform 0.25s;
+        }
+        .service-card:hover { transform: translateY(-4px); }
+        .service-card-header {
+            padding: 20px 24px; color: #fff; display: flex; align-items: center; gap: 12px;
+            font-family: 'Varela Round', sans-serif; font-size: 1.2rem; font-weight: 700;
+        }
+        .service-card-header.orange { background: linear-gradient(135deg, #f59e0b, #f97316); }
+        .service-card-header.blue { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+        .service-card-header.green { background: linear-gradient(135deg, #22c55e, #10b981); }
+        .service-card-body { padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill {
+            padding: 6px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 600;
+            background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; transition: all 0.2s;
+        }
+        .service-card:nth-child(1) .pill:hover { background: #fff7ed; border-color: #f59e0b; color: #c2410c; }
+        .service-card:nth-child(2) .pill:hover { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+        .service-card:nth-child(3) .pill:hover { background: #f0fdf4; border-color: #22c55e; color: #15803d; }
+
+        /* ── Why Us ── */
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+        .why-card {
+            background: #fff; border-radius: var(--radius); padding: 32px 24px;
+            text-align: center; box-shadow: var(--shadow); transition: transform 0.25s;
+        }
+        .why-card:hover { transform: translateY(-4px); }
+        .why-icon {
+            width: 64px; height: 64px; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 1.6rem; color: #fff; margin-bottom: 16px;
+        }
+        .why-card:nth-child(1) .why-icon { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+        .why-card:nth-child(2) .why-icon { background: linear-gradient(135deg, #22c55e, #10b981); }
+        .why-card:nth-child(3) .why-icon { background: linear-gradient(135deg, #f59e0b, #f97316); }
+        .why-card:nth-child(4) .why-icon { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+        .why-card h4 { margin-bottom: 8px; font-size: 1.1rem; }
+        .why-card p { color: #64748b; font-size: 0.92rem; }
+
+        /* ── Reviews ── */
+        .reviews-bg { background: linear-gradient(180deg, #fff7ed 0%, var(--bg) 100%); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .review-card {
+            background: #fff; border-radius: var(--radius); padding: 28px 24px;
+            box-shadow: var(--shadow); transition: transform 0.25s;
+        }
+        .review-card:hover { transform: translateY(-4px); }
+        .review-stars { color: var(--accent); margin-bottom: 12px; font-size: 1rem; }
+        .review-text { font-style: italic; color: #475569; margin-bottom: 16px; font-size: 0.95rem; line-height: 1.5; }
+        .review-author { display: flex; align-items: center; gap: 12px; }
+        .review-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .review-name { font-weight: 700; font-size: 0.92rem; }
+        .review-loc { font-size: 0.82rem; color: #94a3b8; }
+
+        /* ── Gallery ── */
+        .gallery-grid {
+            columns: 3; column-gap: 20px;
+        }
+        .gallery-grid img {
+            width: 100%; height: 280px; object-fit: cover; border-radius: var(--radius); margin-bottom: 20px;
+            box-shadow: var(--shadow); transition: transform 0.25s; display: block;
+        }
+        .gallery-grid img:hover { transform: scale(1.02); }
+
+        /* ── Stats ── */
+        .stats-section { background: linear-gradient(135deg, #3b82f6, #6366f1); padding: 60px 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center; }
+        .stat-card { background: rgba(255,255,255,0.15); border-radius: var(--radius); padding: 28px 16px; backdrop-filter: blur(4px); }
+        .stat-num { font-family: 'Varela Round', sans-serif; font-size: 2.4rem; font-weight: 700; color: #fff; }
+        .stat-label { color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-top: 4px; }
+
+        /* ── Contact ── */
+        .contact-bg { background: linear-gradient(180deg, var(--bg) 0%, #fff7ed 100%); }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+        .contact-info h3 { font-size: 1.5rem; margin-bottom: 16px; }
+        .contact-info p { color: #475569; margin-bottom: 24px; }
+        .contact-item { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+        .contact-icon {
+            width: 48px; height: 48px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 1.1rem; color: #fff; flex-shrink: 0;
+        }
+        .contact-form { background: #fff; border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow-lg); }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 12px;
+            font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s; background: #fff;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--primary);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .btn-submit {
+            width: 100%; padding: 14px; border: none; border-radius: 50px; background: var(--accent);
+            color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: all 0.25s;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,158,11,0.35); }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--dark); color: #cbd5e1; padding: 60px 20px 24px;
+        }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px; margin-bottom: 40px; }
+        .footer-col h4 { font-family: 'Varela Round', sans-serif; color: #fff; margin-bottom: 16px; font-size: 1.1rem; }
+        .footer-col p { font-size: 0.9rem; line-height: 1.7; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 8px; }
+        .footer-col ul a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-col ul a:hover { color: var(--accent); }
+        .footer-areas { display: flex; flex-wrap: wrap; gap: 8px; }
+        .footer-area-tag {
+            padding: 4px 12px; background: rgba(255,255,255,0.08); border-radius: 50px;
+            font-size: 0.82rem; color: #94a3b8;
+        }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; font-size: 0.85rem; color: #64748b; }
+
+        /* ── WhatsApp FAB ── */
+        .whatsapp-fab {
+            position: fixed; bottom: 28px; right: 28px; z-index: 999;
+            width: 60px; height: 60px; border-radius: 50%; background: #25d366;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.8rem; text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: transform 0.25s;
+            animation: waPulse 2s infinite;
+        }
+        .whatsapp-fab:hover { transform: scale(1.1); }
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fff; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-lg); gap: 16px; }
+            .nav-links.active { display: flex; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .gallery-grid { columns: 2; }
+            .navbar { width: calc(100% - 20px); padding: 10px 18px; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { columns: 1; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a href="#" class="navbar-brand"><i class="fas fa-star"></i> Max Star</a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <h1>Your Home Deserves the <span>Best Care</span></h1>
+        <p>From deep cleaning to AC maintenance, we handle it all. Serving families and businesses across UAE since day one.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn btn-orange"><i class="fas fa-file-invoice"></i> Get Free Quote</a>
+            <a href="tel:+971564555202" class="btn btn-blue-outline"><i class="fas fa-phone"></i> Call +971 56 455 5202</a>
+        </div>
+        <img src="images/villa-deep-cleaning.jpg" alt="Villa Deep Cleaning Services in Dubai" class="hero-img">
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section" id="services">
+    <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-sub">Comprehensive cleaning and maintenance solutions for every need</p>
+        <div class="services-grid">
+            <!-- Deep Cleaning -->
+            <div class="service-card">
+                <div class="service-card-header orange"><i class="fas fa-broom"></i> Deep Cleaning</div>
+                <div class="service-card-body">
+                    <span class="pill">Villa</span>
+                    <span class="pill">Apartment</span>
+                    <span class="pill">Gym</span>
+                    <span class="pill">Warehouse</span>
+                    <span class="pill">Office</span>
+                    <span class="pill">Office Carpet Shampoo</span>
+                    <span class="pill">Sofa</span>
+                    <span class="pill">Mattress</span>
+                    <span class="pill">Steam</span>
+                    <span class="pill">Oven &amp; BBQ</span>
+                    <span class="pill">Floor</span>
+                    <span class="pill">Move In/Out</span>
+                    <span class="pill">Post Construction</span>
+                    <span class="pill">Kitchen</span>
+                    <span class="pill">Balcony</span>
+                    <span class="pill">Restaurant</span>
+                    <span class="pill">Commercial</span>
+                </div>
+            </div>
+            <!-- Cleaning Services -->
+            <div class="service-card">
+                <div class="service-card-header blue"><i class="fas fa-spray-can-sparkles"></i> Cleaning Services</div>
+                <div class="service-card-body">
+                    <span class="pill">Regular Office</span>
+                    <span class="pill">Residential</span>
+                    <span class="pill">Window</span>
+                    <span class="pill">Kitchen Hood</span>
+                    <span class="pill">Facade</span>
+                    <span class="pill">Pipe Line &amp; Disinfection</span>
+                    <span class="pill">Disinfection &amp; Sterilization</span>
+                    <span class="pill">Maid Services</span>
+                    <span class="pill">Live-In Maids</span>
+                    <span class="pill">Carpet</span>
+                    <span class="pill">Curtains</span>
+                    <span class="pill">Chandelier</span>
+                    <span class="pill">Mold Remediation</span>
+                    <span class="pill">Water Fountain</span>
+                    <span class="pill">Solar Panel</span>
+                    <span class="pill">Swimming Pool</span>
+                    <span class="pill">Water Tank</span>
+                    <span class="pill">Pressure Wash</span>
+                    <span class="pill">Grout</span>
+                    <span class="pill">Artificial Grass</span>
+                    <span class="pill">Wooden Floor</span>
+                </div>
+            </div>
+            <!-- Technical Services -->
+            <div class="service-card">
+                <div class="service-card-header green"><i class="fas fa-wrench"></i> Technical Services</div>
+                <div class="service-card-body">
+                    <span class="pill">AC Duct Cleaning</span>
+                    <span class="pill">Handyman</span>
+                    <span class="pill">Painting</span>
+                    <span class="pill">AC Coil</span>
+                    <span class="pill">Full AC</span>
+                    <span class="pill">AC Maintenance</span>
+                    <span class="pill">AC Servicing</span>
+                    <span class="pill">AC Duct Installation</span>
+                    <span class="pill">Electrical</span>
+                    <span class="pill">Plumbing</span>
+                    <span class="pill">Carpentry</span>
+                    <span class="pill">Wallpaper Fixing</span>
+                    <span class="pill">Curtain Fixing</span>
+                    <span class="pill">False Ceiling</span>
+                    <span class="pill">Pest Control</span>
+                    <span class="pill">Tile Regrouting</span>
+                    <span class="pill">Vinyl Floor Polishing</span>
+                    <span class="pill">Marble Floor Polishing</span>
+                    <span class="pill">Marble Floor Installation</span>
+                    <span class="pill">Tile Floor Installation</span>
+                    <span class="pill">Glass Partition</span>
+                    <span class="pill">Artificial Grass</span>
+                    <span class="pill">Packing &amp; Moving</span>
+                    <span class="pill">Wrapping</span>
+                    <span class="pill">Demolition</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Us -->
+<section class="section" id="why-us" style="background:#fff;">
+    <div class="container">
+        <h2 class="section-title">Why Choose Max Star?</h2>
+        <p class="section-sub">We bring professionalism, care, and quality to every job</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+                <h4>Trained &amp; Certified Team</h4>
+                <p>Our professionals are fully trained, background-checked, and certified to deliver top-quality results.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i class="fas fa-leaf"></i></div>
+                <h4>Eco-Friendly &amp; Safe Products</h4>
+                <p>We use environmentally responsible products that are safe for your family, pets, and the planet.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i class="fas fa-clock"></i></div>
+                <h4>Same Day Service Available</h4>
+                <p>Need it done today? We offer same-day bookings so your space is spotless when you need it.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><i class="fas fa-heart"></i></div>
+                <h4>Satisfaction Guaranteed</h4>
+                <p>Your happiness is our priority. If you are not satisfied, we will make it right, no questions asked.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="section reviews-bg" id="reviews">
+    <div class="container">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-sub">Real feedback from real customers across the UAE</p>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Amazing villa cleaning service! My home has never looked this good."</p>
+                <div class="review-author">
+                    <img src="https://placehold.co/60x60/e0e0e0/666?text=M" alt="Maryam" class="review-avatar">
+                    <div>
+                        <div class="review-name">Maryam Al Hashimi</div>
+                        <div class="review-loc">Dubai</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Very friendly team. They cleaned our restaurant kitchen thoroughly."</p>
+                <div class="review-author">
+                    <img src="https://placehold.co/60x60/e0e0e0/666?text=H" alt="Hassan" class="review-avatar">
+                    <div>
+                        <div class="review-name">Hassan Farooq</div>
+                        <div class="review-loc">Sharjah</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <p class="review-text">"Booked their painting service for 2 bedrooms. Clean work, no mess left behind."</p>
+                <div class="review-author">
+                    <img src="https://placehold.co/60x60/e0e0e0/666?text=L" alt="Layla" class="review-avatar">
+                    <div>
+                        <div class="review-name">Layla Ahmed</div>
+                        <div class="review-loc">Abu Dhabi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"We use their regular office cleaning weekly. Always reliable and on time."</p>
+                <div class="review-author">
+                    <img src="https://placehold.co/60x60/e0e0e0/666?text=O" alt="Omar" class="review-avatar">
+                    <div>
+                        <div class="review-name">Omar Saeed</div>
+                        <div class="review-loc">RAK</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section class="section" id="gallery">
+    <div class="container">
+        <h2 class="section-title">Our Work in Action</h2>
+        <p class="section-sub">A glimpse into our recent projects across the UAE</p>
+        <div class="gallery-grid">
+            <img src="images/hotel-deep-cleaning.jpg" alt="Hotel Deep Cleaning Services">
+            <img src="images/restaurant-cleaning.jpg" alt="Restaurant Cleaning Services">
+            <img src="images/gym-deep-cleaning.png" alt="Gym Deep Cleaning Services">
+            <img src="images/balcony-deep-cleaning.jpg" alt="Balcony Deep Cleaning Services">
+            <img src="images/move-inout-deep-cleaning.jpg" alt="Move In and Move Out Deep Cleaning">
+            <img src="images/luxury-yacht-deep-cleaning.jpg" alt="Luxury Yacht Deep Cleaning Services">
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num">1000+</div>
+                <div class="stat-label">1000+ Happy Customers Across Sharjah, Dubai &amp; Ajman</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">1000+</div>
+                <div class="stat-label">Projects Done</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">50+</div>
+                <div class="stat-label">Team Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">7</div>
+                <div class="stat-label">Days a Week</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact-bg" id="contact">
+    <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-sub">Request a free quote or ask us anything</p>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>We would love to hear from you!</h3>
+                <p>Whether you need a one-time deep clean or regular maintenance, our team is ready to help. Reach out today and let us take care of the rest.</p>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background:var(--primary);"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <div style="font-weight:700;">Email Us</div>
+                        <div style="color:#64748b;">example@company.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background:var(--green);"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <div style="font-weight:700;">WhatsApp</div>
+                        <div style="color:#64748b;">+971 56 455 5202</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background:var(--accent);"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <div style="font-weight:700;">Call Us</div>
+                        <div style="color:#64748b;">+971 56 455 5202</div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will get back to you shortly.');">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+971 XX XXX XXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Needed</label>
+                    <select id="service" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <optgroup label="Deep Cleaning">
+                            <option>Villa Deep Cleaning</option>
+                            <option>Apartment Deep Cleaning</option>
+                            <option>Gym Deep Cleaning</option>
+                            <option>Warehouse Deep Cleaning</option>
+                            <option>Office Deep Cleaning</option>
+                            <option>Office Carpet Shampoo</option>
+                            <option>Sofa Deep Cleaning</option>
+                            <option>Mattress Deep Cleaning</option>
+                            <option>Steam Cleaning</option>
+                            <option>Oven &amp; BBQ Cleaning</option>
+                            <option>Floor Deep Cleaning</option>
+                            <option>Move In/Out Cleaning</option>
+                            <option>Post Construction Cleaning</option>
+                            <option>Kitchen Deep Cleaning</option>
+                            <option>Balcony Deep Cleaning</option>
+                            <option>Restaurant Deep Cleaning</option>
+                            <option>Commercial Deep Cleaning</option>
+                        </optgroup>
+                        <optgroup label="Cleaning Services">
+                            <option>Regular Office Cleaning</option>
+                            <option>Residential Cleaning</option>
+                            <option>Window Cleaning</option>
+                            <option>Kitchen Hood Cleaning</option>
+                            <option>Facade Cleaning</option>
+                            <option>Pipe Line &amp; Disinfection</option>
+                            <option>Disinfection &amp; Sterilization</option>
+                            <option>Maid Services</option>
+                            <option>Live-In Maids</option>
+                            <option>Carpet Cleaning</option>
+                            <option>Curtains Cleaning</option>
+                            <option>Chandelier Cleaning</option>
+                            <option>Mold Remediation</option>
+                            <option>Water Fountain Cleaning</option>
+                            <option>Solar Panel Cleaning</option>
+                            <option>Swimming Pool Cleaning</option>
+                            <option>Water Tank Cleaning</option>
+                            <option>Pressure Wash</option>
+                            <option>Grout Cleaning</option>
+                            <option>Artificial Grass Cleaning</option>
+                            <option>Wooden Floor Cleaning</option>
+                        </optgroup>
+                        <optgroup label="Technical Services">
+                            <option>AC Duct Cleaning</option>
+                            <option>Handyman Services</option>
+                            <option>Painting</option>
+                            <option>AC Coil Cleaning</option>
+                            <option>Full AC Cleaning</option>
+                            <option>AC Maintenance</option>
+                            <option>AC Servicing</option>
+                            <option>AC Duct Installation</option>
+                            <option>Electrical Services</option>
+                            <option>Plumbing</option>
+                            <option>Carpentry</option>
+                            <option>Wallpaper Fixing</option>
+                            <option>Curtain Fixing</option>
+                            <option>False Ceiling</option>
+                            <option>Pest Control</option>
+                            <option>Tile Regrouting</option>
+                            <option>Vinyl Floor Polishing</option>
+                            <option>Marble Floor Polishing</option>
+                            <option>Marble Floor Installation</option>
+                            <option>Tile Floor Installation</option>
+                            <option>Glass Partition</option>
+                            <option>Artificial Grass Installation</option>
+                            <option>Packing &amp; Moving</option>
+                            <option>Wrapping</option>
+                            <option>Demolition</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell us about your requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-star" style="color:var(--accent);"></i> Max Star Cleaning Services</h4>
+                <p>A proud member of <strong>AA Group</strong>. Delivering professional cleaning and maintenance services across the UAE with dedication and care.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#why-us">Why Choose Us</a></li>
+                    <li><a href="#reviews">Client Reviews</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="#services">Deep Cleaning</a></li>
+                    <li><a href="#services">Regular Cleaning</a></li>
+                    <li><a href="#services">AC Maintenance</a></li>
+                    <li><a href="#services">Painting &amp; Handyman</a></li>
+                    <li><a href="#services">Pest Control</a></li>
+                    <li><a href="#services">Packing &amp; Moving</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Service Areas</h4>
+                <div class="footer-areas">
+                    <span class="footer-area-tag">Dubai</span>
+                    <span class="footer-area-tag">Sharjah</span>
+                    <span class="footer-area-tag">Ajman</span>
+                    <span class="footer-area-tag">RAK</span>
+                    <span class="footer-area-tag">Abu Dhabi</span>
+                    <span class="footer-area-tag">Fujairah</span>
+                    <span class="footer-area-tag">UAQ</span>
+                </div>
+                <p style="margin-top:16px; font-size:0.9rem;">Professional Cleaning Services Across UAE</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Max Star Cleaning Services | AA Group. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/971564555202" target="_blank" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+</body>
+</html>
